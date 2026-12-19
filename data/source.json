@@ -1,0 +1,12 @@
+{
+  "dataset": "AirPassengers / Seaborn flights",
+  "source_url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/flights.csv",
+  "source_page": "https://github.com/mwaskom/seaborn-data/blob/master/flights.csv",
+  "documentation": "https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/AirPassengers.html",
+  "retrieved_on": "2026-12-19",
+  "sha256": "237d834127d9c6355630d8f443a7a2377b5925923010009b59809ba0b67f4fac",
+  "rows": 144,
+  "period": "1949-01 through 1960-12",
+  "source_unit": "thousands of passengers",
+  "transformations": "CSV stored unchanged; JavaScript multiplies values by 1000 and derives quarter from month; export preserves source schema and unit."
+}

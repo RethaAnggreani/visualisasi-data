@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f4ec" />
+    <meta name="description" content="Dashboard penumpang penerbangan internasional 1949–1960. Telusuri tren bulanan dan komposisi triwulan dari dataset AirPassengers." />
+    <title>AirPassengers — Penumpang Penerbangan Internasional</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preload" href="assets/fonts/InstrumentSans-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="assets/fonts/CrimsonPro-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="vendor/chart.umd.js" defer></script>
+    <script src="app.js" type="module"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Lewati ke konten</a>
+    <header class="masthead">
+      <a class="brand" href="./" aria-label="AirPassengers, beranda" translate="no">
+        <img src="favicon.svg" width="34" height="34" alt="" />
+        <span>AirPassengers<small>DATA PENERBANGAN</small></span>
+      </a>
+      <nav aria-label="Navigasi utama">
+        <a class="nav-link active" href="#ringkasan" aria-current="location">Ringkasan</a>
+        <a class="nav-link" href="#visualisasi">Visualisasi</a>
+        <a class="nav-link" href="#data-bulanan">Data bulanan</a>
+        <a class="nav-link" href="#tentang">Tentang data</a>
+      </nav>
+      <a class="source-link" href="https://github.com/mwaskom/seaborn-data/blob/master/flights.csv" target="_blank" rel="noopener noreferrer">
+        Sumber data <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12" /></svg>
+      </a>
+    </header>
+    <main id="main" tabindex="-1">
+      <section id="ringkasan" class="intro" aria-labelledby="dashboard-title">
+        <div class="intro-copy">
+          <h1 id="dashboard-title" translate="no">AirPassengers</h1>
+          <p>Penumpang Penerbangan Internasional, 1949–1960.</p>
+        </div>
+        <div class="edition">
+          <p class="edition-years">1949<span aria-hidden="true">—</span>1960</p>
+          <p>AirPassengers · 144 catatan bulanan</p>
+          <span>Data historis, bukan kondisi terkini</span>
+        </div>
+      </section>
+      <div id="status" class="status" role="status" aria-live="polite">Memuat dataset penerbangan…</div>
+      <div class="error" id="error" role="alert" hidden>
+        <strong>Data belum dapat dimuat.</strong><p id="error-detail"></p><button class="button" id="retry">Coba lagi</button>
+      </div>
+      <div id="dashboard" aria-busy="true">
+        <div class="exploration-layout">
+          <aside class="control-rail" aria-labelledby="controls-title">
+            <div class="rail-heading"><h2 id="controls-title">Lensa data</h2><span id="scope-label">Semua triwulan · 1960</span></div>
+      <section class="filterbar" aria-label="Filter dashboard">
+        <div class="filter-title"><span class="filter-dot" aria-hidden="true"></span>Jelajahi arsip</div>
+        <label for="year">Tahun <select id="year" name="year" disabled><option value="1960">1960</option></select></label>
+        <label for="quarter">Triwulan <select id="quarter" name="quarter" disabled><option value="all">Semua triwulan</option></select></label>
+        <button class="reset" id="reset" disabled>Reset filter <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6" /></svg></button>
+        <button class="button download" id="download" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M5 16v5h14v-5" /></svg>Unduh CSV</button>
+      </section>
+        <section class="metrics" aria-label="Ringkasan statistik">
+          <article><p>Bulan dalam cakupan</p><strong id="month-count">—</strong><small id="month-note">4 triwulan dalam setahun</small></article>
+          <article><p>Total penumpang</p><strong id="total-passengers">—</strong><small>Total dalam periode terpilih</small></article>
+          <article><p>Rata-rata per bulan</p><strong><span id="monthly-average">—</span> <span class="value-unit">ribu</span></strong><small>Penumpang dalam ribuan</small></article>
+          <article><p>Perubahan sejak 1949</p><strong class="positive" id="passenger-change">—</strong><small>Pertumbuhan total periode yang sama</small></article>
+        </section>
+            <p class="rail-note">Satu pilihan tahun dan triwulan berlaku untuk semua grafik serta tabel.</p>
+          </aside>
+          <div class="visual-workspace">
+            <div class="section-heading" id="visualisasi"><h2>Kapan penumpang bepergian?</h2><p>Komposisi triwulan dan perbandingan penumpang setiap bulan.</p></div>
+            <div class="comparison-grid">
+          <section class="panel composition-panel" aria-labelledby="pie-title">
+            <div class="panel-heading"><div><h3 id="pie-title">Komposisi penumpang</h3><p id="pie-subtitle">Proporsi penumpang menurut triwulan</p></div><span class="chart-tag">Pie chart</span></div>
+            <div class="pie-layout"><div class="chart-wrap pie-wrap"><canvas id="pie-chart" role="img" aria-label="Grafik pie proporsi penumpang. Jumlah dan persentase tersedia dalam legenda."></canvas></div><ul class="pie-legend" id="pie-legend" aria-label="Komposisi penumpang"></ul></div>
+            <p class="chart-note" id="pie-note">Persentase dihitung dari total penumpang sesuai filter.</p>
+          </section>
+          <section class="panel" aria-labelledby="bar-title">
+            <div class="panel-heading"><div><h3 id="bar-title">Penumpang per bulan</h3><p id="bar-subtitle">Perbandingan bulanan dalam ribuan penumpang</p></div><span class="chart-tag">Bar chart</span></div>
+            <label class="metric-picker" for="bar-metric">Bandingkan <select id="bar-metric" name="metric" disabled><option value="passengers">Jumlah penumpang</option><option value="share">Porsi tahunan (%)</option></select></label>
+            <div class="chart-wrap bar-wrap"><canvas id="bar-chart" role="img" aria-label="Grafik batang perbandingan penumpang bulanan. Angka tersedia pada tabel perbandingan."></canvas></div>
+            <details class="chart-data"><summary>Lihat angka perbandingan</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Tabel perbandingan, dapat digulir"><table><caption class="sr-only">Angka perbandingan kategori</caption><thead><tr><th scope="col">Kategori</th><th scope="col" id="bar-unit">Penumpang (ribu)</th></tr></thead><tbody id="bar-body"></tbody></table></div></details>
+          </section>
+            </div>
+            <div class="timeline-section">
+          <section class="panel trend-panel" aria-labelledby="trend-title">
+            <div class="panel-heading"><div><h3 id="trend-title">Perjalanan penumpang udara</h3><p>Total penumpang setiap triwulan, 1949–1960</p></div><span class="chart-tag">Line chart</span></div>
+            <div class="chart-wrap line-wrap"><canvas id="line-chart" role="img" aria-label="Grafik garis penumpang per triwulan setiap tahun dari 1949 hingga 1960. Angka tersedia pada tabel tren di bawah."></canvas></div>
+            <div class="legend" id="line-legend" aria-label="Legenda triwulan"></div>
+            <div class="year-scrubber">
+              <label for="year-range">Sorot tahun <output id="year-output" for="year-range year">1960</output></label>
+              <span class="range-end">1949</span><input id="year-range" name="highlight-year" type="range" min="1949" max="1960" step="1" value="1960" aria-valuetext="1960" disabled /><span class="range-end">1960</span>
+            </div>
+            <details class="chart-data"><summary>Lihat angka tren</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Tabel angka tren, dapat digulir"><table><caption class="sr-only">Total penumpang per triwulan dalam ribuan</caption><thead id="trend-head"></thead><tbody id="trend-body"></tbody></table></div></details>
+          </section>
+          <aside class="insight" aria-labelledby="insight-title">
+            <p class="insight-label">Perubahan sejak 1949</p>
+            <h3 id="insight-title">Penerbangan terus tumbuh.</h3>
+            <p id="insight-copy">Pilih tahun dan triwulan untuk membaca perubahan dalam data.</p>
+            <dl class="comparison" aria-label="Perbandingan total penumpang">
+              <div><dt>1949</dt><dd id="baseline-total">—</dd></div>
+              <svg aria-hidden="true" viewBox="0 0 40 20"><path d="M1 10h36m-8-7 8 7-8 7" /></svg>
+              <div><dt id="comparison-year">1960</dt><dd id="current-total">—</dd></div>
+            </dl>
+            <p class="comparison-unit">Total penumpang, dalam juta</p>
+            <a href="#data-bulanan">Telusuri data bulanannya <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></a>
+          </aside>
+            </div>
+          </div>
+        </div>
+        <section class="panel monthly-panel" id="data-bulanan" aria-labelledby="table-title">
+          <div class="panel-heading"><div><h2 id="table-title">Catatan setiap bulan.</h2><p>Angka di balik visualisasi. Telusuri dan bandingkan.</p></div><label class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6" /><path d="m15 15 5 5" /></svg><input type="search" id="search" name="month-search" autocomplete="off" spellcheck="false" placeholder="Cari bulan, mis. Juli…" aria-label="Cari bulan atau triwulan pada tabel" disabled /></label></div>
+          <p class="table-hint">Pencarian hanya memfilter tabel. Geser tabel untuk melihat semua kolom pada layar kecil.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Data bulanan, dapat digulir horizontal">
+            <table id="monthly-table"><caption class="sr-only">Data sesuai filter tahun dan triwulan. Klik judul kolom untuk mengurutkan.</caption>
+              <thead><tr><th scope="col" aria-sort="ascending"><button data-sort="month">Bulan <span aria-hidden="true">↑</span></button></th><th scope="col" aria-sort="none"><button data-sort="quarter">Triwulan <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button data-sort="passengers">Penumpang <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button data-sort="share">Porsi tahunan <span aria-hidden="true">↕</span></button></th><th scope="col" aria-sort="none"><button data-sort="change">Perubahan YoY <span aria-hidden="true">↕</span></button></th></tr></thead>
+              <tbody id="monthly-body"></tbody>
+            </table>
+          </div>
+          <p class="empty" id="empty" hidden>Tidak ada bulan yang cocok. Coba kata pencarian lain.</p>
+          <div class="table-footer"><span id="table-count" role="status">Memuat data…</span><div><button id="previous" class="page-button" aria-label="Halaman sebelumnya" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6" /></svg></button><span id="page-label">1 / 1</span><button id="next" class="page-button" aria-label="Halaman berikutnya" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></button></div></div>
+        </section>
+      </div>
+      <section id="tentang" class="about" aria-labelledby="about-title">
+        <div><h2 id="about-title">Tentang dataset<br /><em>AirPassengers.</em></h2><p>144 catatan bulanan penumpang penerbangan internasional dari 1949–1960. Dataset historis AirPassengers, bukan kondisi penerbangan terkini.</p></div>
+        <details><summary>Sumber & cara membaca data</summary><p>CSV asli: <a href="https://github.com/mwaskom/seaborn-data/blob/master/flights.csv" target="_blank" rel="noopener noreferrer">flights.csv dari koleksi Seaborn</a>. Dataset ini merupakan seri AirPassengers; <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/AirPassengers.html" target="_blank" rel="noopener noreferrer">dokumentasi R</a> menjelaskan bahwa nilai sumber menggunakan ribuan penumpang. Aplikasi mengonversinya menjadi jumlah penumpang untuk tabel dan agregasi; satuan tiap grafik ditulis pada sumbu atau legenda.</p><p>Triwulan 1 = Januari–Maret, 2 = April–Juni, 3 = Juli–September, dan 4 = Oktober–Desember. Bar chart membandingkan bulan; metrik porsi tahunan selalu memakai total 12 bulan tahun tersebut. Pie menunjukkan komposisi triwulan, atau komposisi tiga bulan ketika satu triwulan dipilih.</p><p>Line chart menunjukkan total per triwulan selama 1949–1960. Tahun pilihan hanya menggeser penanda. Pertumbuhan sejak 1949 membandingkan cakupan bulan yang sama. YoY membandingkan bulan yang sama dengan tahun sebelumnya; nilai 1949 ditandai “—” karena data 1948 tidak tersedia. Angka agregat ini tidak mengidentifikasi penumpang unik.</p></details>
+      </section>
+      <footer><a href="#ringkasan" class="footer-brand" translate="no">AirPassengers</a><span>Penumpang penerbangan internasional.</span><span>AirPassengers · 1949–1960</span></footer>
+    </main>
+  </body>
+</html>
