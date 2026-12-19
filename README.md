@@ -10,12 +10,12 @@ Layout mempertahankan rancangan Jeje yang sudah disetujui: pie dan bar di area k
 
 ## Link pengumpulan
 
-- Repository GitHub: **belum dipublikasikan; menunggu akun pengumpulan dari pengguna**.
-- Deployment Vercel: **belum dipublikasikan; menunggu akun pengumpulan dari pengguna**.
+- Repository GitHub: **link repository belum dicantumkan**.
+- Deployment Vercel: [AirPassengers — Penumpang Penerbangan Internasional](https://visualisasi-data-jet.vercel.app/?year=1960&quarter=all).
 - [Screenshot desktop](screenshots/dashboard-desktop.png).
 - [Screenshot smartphone, emulasi browser](screenshots/dashboard-mobile.png).
 
-Ganti status di atas dengan URL sebenarnya setelah publikasi. Jangan memakai URL proyek Rasyid untuk mengumpulkan versi Jeje.
+Aplikasi tersedia melalui link Vercel di atas dengan tampilan awal tahun 1960 dan semua triwulan. Lengkapi link repository GitHub untuk pengumpulan.
 
 ## Sumber dan deskripsi dataset
 
@@ -97,6 +97,8 @@ Screenshot dibuat dari server lokal versi Jeje pada desktop 1440 × 1000, emulas
 <img src="screenshots/dashboard-mobile.png" alt="AirPassengers pada emulasi smartphone" width="390">
 
 ## Upload GitHub dan deployment Vercel
+
+URL aplikasi: [visualisasi-data-jet.vercel.app](https://visualisasi-data-jet.vercel.app/?year=1960&quarter=all). Panduan berikut dapat digunakan untuk menyiapkan deployment dari repository.
 
 1. Buat repository publik pada akun pengumpulan, misalnya `airpassengers-jeje`.
 2. Upload **isi folder Jeje**, termasuk dataset, vendor, font, screenshot, dan README. Jangan upload `node_modules`, `.vercel`, atau kredensial.
