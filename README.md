@@ -10,12 +10,12 @@ Layout mempertahankan rancangan Jeje yang sudah disetujui: pie dan bar di area k
 
 ## Link pengumpulan
 
-- Repository GitHub: **link repository belum dicantumkan**.
+- Repository GitHub: [RethaAnggreani/visualisasi-data](https://github.com/RethaAnggreani/visualisasi-data).
 - Deployment Vercel: [AirPassengers — Penumpang Penerbangan Internasional](https://visualisasi-data-jet.vercel.app/?year=1960&quarter=all).
 - [Screenshot desktop](screenshots/dashboard-desktop.png).
 - [Screenshot smartphone, emulasi browser](screenshots/dashboard-mobile.png).
 
-Aplikasi tersedia melalui link Vercel di atas dengan tampilan awal tahun 1960 dan semua triwulan. Lengkapi link repository GitHub untuk pengumpulan.
+Source code tersedia melalui repository GitHub di atas. Aplikasi tersedia melalui link Vercel dengan tampilan awal tahun 1960 dan semua triwulan.
 
 ## Sumber dan deskripsi dataset
 
@@ -97,6 +97,8 @@ Screenshot dibuat dari server lokal versi Jeje pada desktop 1440 × 1000, emulas
 <img src="screenshots/dashboard-mobile.png" alt="AirPassengers pada emulasi smartphone" width="390">
 
 ## Upload GitHub dan deployment Vercel
+
+Repository proyek: [RethaAnggreani/visualisasi-data](https://github.com/RethaAnggreani/visualisasi-data).
 
 URL aplikasi: [visualisasi-data-jet.vercel.app](https://visualisasi-data-jet.vercel.app/?year=1960&quarter=all). Panduan berikut dapat digunakan untuk menyiapkan deployment dari repository.
 
